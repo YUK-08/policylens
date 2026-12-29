@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+  <p class="asked">{{ question }}</p>
+  {% if result.confidence == "Not found" %}
+    <section class="card not-found">
+      <h2>Not found in document</h2>
+      <p>This policy does not seem to cover your question, so we will not guess. Try other words, or check with the academic office.</p>
+    </section>
+  {% else %}
+    <section class="card">
+      <span class="badge {{ result.confidence | lower }}">Confidence: {{ result.confidence }}</span>
+      <p class="answer">{{ result.answer_text }}</p>
+      <p class="citation">Clause {{ result.clause_number }} &middot; Page {{ result.page_number }}</p>
+    </section>
+  {% endif %}
+  <h2>Ask another question</h2>
+  {% include "question_form.html" %}
+  <p><a href="{{ url_for('index') }}">Upload a different PDF</a></p>
+{% endblock %}

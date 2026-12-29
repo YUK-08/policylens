@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PolicyLens</title>
+  <link rel="icon" href="{{ url_for('static', filename='logo.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a class="logo" href="{{ url_for('index') }}">
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="Exam Decoder: PolicyLens">
+  </a>
+  <main>
+    <header>
+      <p>Ask your exam policy. Get the answer with the clause.</p>
+    </header>
+    {% if demo %}<p class="notice">Demo mode: answers are sample text, not read from your PDF.</p>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

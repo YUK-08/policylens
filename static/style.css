@@ -1,0 +1,56 @@
+/* PolicyLens: dark split layout. Logo panel on the left, chat-style answers on the right. */
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #07121f; color: #eaf4ff; font: 16px/1.55 system-ui, "Segoe UI", sans-serif; }
+body::before { content: ""; position: fixed; top: 0; bottom: 0; left: 0; width: 380px; background: radial-gradient(circle at 50% 22%, #1f6a8f, #0b2440 60%, #081a30); }
+
+.logo { position: fixed; top: 54px; left: 70px; width: 240px; height: 240px; display: grid; place-items: center; background: #fff; border-radius: 50%; box-shadow: 0 0 0 10px rgba(94, 214, 220, .18), 0 0 70px rgba(94, 214, 220, .45); }
+.logo img { width: 180px; height: auto; }
+header p { position: fixed; top: 330px; left: 40px; width: 300px; margin: 0; text-align: center; font-size: 1.8rem; font-weight: 700; line-height: 1.3; }
+
+main { margin-left: 380px; max-width: 760px; padding: 44px 60px; }
+h2 { margin: 24px 0 8px; font-size: .95rem; color: #9fb6cc; }
+a { color: #7fe0e8; }
+
+.card { margin-bottom: 16px; padding: 20px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(120, 220, 230, .3); border-radius: 22px; }
+section.card { border-top-left-radius: 4px; max-width: 580px; }
+label { display: block; margin-bottom: 8px; font-weight: 600; }
+input { font: inherit; color: #fff; }
+input[type=file] { width: 100%; padding: 11px; border: 1px dashed #3f86a6; border-radius: 14px; }
+input[type=file]::file-selector-button { margin-right: 12px; padding: 6px 14px; border: 0; border-radius: 20px; background: #7fe0e8; color: #07121f; font: inherit; cursor: pointer; }
+button { padding: 10px 26px; border: 0; border-radius: 30px; background: #f2a93b; color: #14263f; font: inherit; font-weight: 700; cursor: pointer; }
+.upload button { margin-top: 14px; }
+
+button:disabled { opacity: .75; cursor: wait; }
+button.loading::after { content: ""; display: inline-block; width: 14px; height: 14px; margin-left: 8px; vertical-align: -2px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* question bar */
+.ask { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; border-radius: 34px; padding: 12px 16px 12px 24px; }
+.ask .file { flex-basis: 100%; margin: 0; font-size: .85rem; color: #9fb6cc; overflow-wrap: anywhere; }
+.ask label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ask input[type=text] { flex: 1; min-width: 0; padding: 8px 0; border: 0; background: transparent; }
+.ask:focus-within { border-color: #7fe0e8; }
+.ask input[type=text]:focus { outline: none; }
+
+.asked { width: fit-content; max-width: 90%; margin-left: auto; padding: 12px 20px; border-radius: 22px 22px 4px 22px; background: linear-gradient(90deg, #27b7c4, #f2b552); color: #061428; font-weight: 600; overflow-wrap: anywhere; }
+.answer { font-size: 1.1rem; }
+.citation { display: inline-block; margin: 0; padding: 8px 12px; border-radius: 8px; background: #f2c46d; color: #0b2440; font-weight: 700; }
+.badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: .85rem; font-weight: 600; }
+.badge.high { background: #dcf3e3; color: #17663a; }
+.badge.medium { background: #fdebd3; color: #8a4b00; }
+.not-found { background: rgba(160, 170, 190, .18); border-color: rgba(200, 210, 225, .35); }
+.not-found h2 { margin-top: 0; font-size: 1.15rem; color: #fff; }
+
+.error, .notice { padding: 10px 14px; border-radius: 10px; }
+.error { background: #fde4e4; color: #8f1d1d; }
+.notice { background: rgba(255, 255, 255, .08); color: #bfe3f5; font-size: .9rem; }
+
+/* phones, tablets and short screens: panel becomes a header */
+@media (max-width: 900px), (max-height: 520px) {
+  body { background: radial-gradient(circle at 50% 0, #1f6a8f 0, #0b2440 240px, #07121f 520px) no-repeat #07121f; }
+  body::before { display: none; }
+  .logo { position: static; width: 170px; height: 170px; margin: 28px auto 0; }
+  .logo img { width: 128px; }
+  header p { position: static; width: auto; margin-bottom: 20px; font-size: 1.3rem; }
+  main { margin: 0 auto; padding: 24px 16px 40px; }
+}

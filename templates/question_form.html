@@ -1,0 +1,9 @@
+<form class="card ask" action="{{ url_for('ask') }}" method="post" data-wait="Searching...">
+  <p class="file">Document: {{ filename }}</p>
+  <input type="hidden" name="doc_id" value="{{ doc_id }}">
+  <input type="hidden" name="filename" value="{{ filename }}">
+  <label for="question">Your question</label>
+  <input type="text" id="question" name="question" maxlength="300" required
+         placeholder="What happens if I fail a course?">
+  <button type="submit">Ask</button>
+</form>
