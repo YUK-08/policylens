@@ -46,6 +46,17 @@ button.loading::after { content: ""; display: inline-block; width: 14px; height:
 .error { background: #fde4e4; color: #8f1d1d; }
 .notice { background: rgba(255, 255, 255, .08); color: #bfe3f5; font-size: .9rem; }
 
+/* PDF bar that stays at the top while scrolling */
+.viewer { position: sticky; top: 0; z-index: 5; margin-bottom: 16px; padding: 12px 18px; background: #0d2035; border: 1px solid rgba(120, 220, 230, .35); border-radius: 16px; }
+.viewer > a { float: right; margin-left: 12px; font-size: .9rem; }
+.viewer summary { cursor: pointer; font-weight: 600; overflow-wrap: anywhere; }
+.viewer iframe { display: block; clear: both; width: 100%; height: 60vh; margin-top: 12px; border: 0; border-radius: 8px; background: #fff; }
+
+/* frequently asked questions */
+.faq p { margin: 0 0 10px; font-weight: 600; }
+.faq button { display: block; width: 100%; margin-top: 8px; padding: 10px 16px; border: 1px solid #3f86a6; border-radius: 14px; background: transparent; color: #eaf4ff; font-weight: 500; text-align: left; }
+.faq button:hover, .faq button:focus-visible { background: rgba(127, 224, 232, .15); border-color: #7fe0e8; }
+
 /* phones, tablets and short screens: panel becomes a header */
 @media (max-width: 900px), (max-height: 520px) {
   body { background: radial-gradient(circle at 50% 0, #1f6a8f 0, #0b2440 240px, #07121f 520px) no-repeat #07121f; }
