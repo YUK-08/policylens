@@ -2,6 +2,8 @@
 
 **Decode the Boring — ask your college's exam policy in plain language, get the answer with the exact clause it came from.**
 
+🔗 **Live app:** https://policylens-du50.onrender.com
+
 Built for **CodeSolstice 2026** by **Team WebForge** (Syon Sabnani & Yukta Kala).
 
 ## What it does
