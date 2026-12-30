@@ -16,6 +16,18 @@
       <p>Ask your exam policy. Get the answer with the clause.</p>
     </header>
     {% if demo %}<p class="notice">Demo mode: answers are sample text, not read from your PDF.</p>{% endif %}
+    {% if doc_id %}
+      {# Jump to the cited page when there is one #}
+      {% set page = result.page_number if result and result.page_number else 1 %}
+      {% set pdf_url = url_for('document', doc_id=doc_id) ~ '#page=' ~ page %}
+      <div class="viewer">
+        <a href="{{ pdf_url }}" target="_blank" rel="noopener">Open PDF in new tab</a>
+        <details>
+          <summary>View PDF: {{ filename }}</summary>
+          <iframe src="{{ pdf_url }}" title="Your uploaded PDF"></iframe>
+        </details>
+      </div>
+    {% endif %}
     {% block content %}{% endblock %}
   </main>
   <script src="{{ url_for('static', filename='app.js') }}"></script>

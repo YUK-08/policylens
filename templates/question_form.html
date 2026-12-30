@@ -7,3 +7,14 @@
          placeholder="What happens if I fail a course?">
   <button type="submit">Ask</button>
 </form>
+<form class="card faq" action="{{ url_for('ask') }}" method="post">
+  <p>Frequently asked questions</p>
+  <input type="hidden" name="doc_id" value="{{ doc_id }}">
+  <input type="hidden" name="filename" value="{{ filename }}">
+  {% for q in ["What happens if I fail a course?",
+               "Is there a supplementary exam?",
+               "Can I withdraw from a semester on medical grounds?",
+               "How is CGPA calculated?"] %}
+    <button type="submit" name="question" value="{{ q }}">{{ q }}</button>
+  {% endfor %}
+</form>
