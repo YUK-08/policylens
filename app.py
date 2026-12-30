@@ -3,7 +3,7 @@ import re
 import uuid
 
 import pymupdf
-from flask import Flask, redirect, render_template, request, url_for
+from flask import Flask, abort, redirect, render_template, request, send_file, url_for
 
 try:
     from logic import get_answer  # Syon's file: logic.py
@@ -49,6 +49,15 @@ def pdf_problem(path):
 @app.route("/")
 def index():
     return home()
+
+
+@app.route("/document/<doc_id>")
+def document(doc_id):
+    """Show the uploaded PDF in the browser."""
+    path = pdf_path(doc_id)
+    if not path:
+        abort(404)
+    return send_file(path, mimetype="application/pdf")
 
 
 @app.route("/upload", methods=["GET", "POST"])
