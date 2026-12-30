@@ -2,7 +2,13 @@
 
 **Decode the Boring — ask your college's exam policy in plain language, get the answer with the exact clause it came from.**
 
-🔗 **Live app:** https://policylens-du50.onrender.com
+🔗 **Live app:** https://policylens-du50.onrender.com 
+
+🎥 **Demo video:** https://drive.google.com/file/d/1nmHrVi563o580QlRQwmIfkKHxnDUrjih/view?usp=sharing 
+
+📊 **Final presentation:** https://drive.google.com/file/d/1J2w8QXKhFUBihPn-mShdDB01fzsiC3p2/view?usp=sharing  
+
+📄 **Contribution note:** See `CONTRIBUTION.md` in this repository
 
 Built for **CodeSolstice 2026** by **Team WebForge** (Syon Sabnani & Yukta Kala).
 
